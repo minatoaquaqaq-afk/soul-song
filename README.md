@@ -27,4 +27,25 @@
 | 暂停、查看旅途记录 | Esc |
 | 切换全屏 | F11 |
 
-完整操作、手柄键位和首区路线见压缩包内的《开始游玩.txt》。本仓库用于发布中文 Windows 试玩版，游戏包在 [Releases](https://github.com/minatoaquaqaq-afk/soul-song/releases) 中提供。
+完整操作、手柄键位和首区路线见[《开始游玩》](开始游玩.txt)。
+
+## 从源码运行
+
+[下载 0.2.0 Godot 工程](https://github.com/minatoaquaqaq-afk/soul-song/releases/download/v0.2.0/SoulSong-0.2-Godot.zip)，或克隆本仓库的 `main` 分支。用 **Godot 4.6.3 标准版** 导入 [game/project.godot](game/project.godot)，等待音频资源导入完成后按 F5。
+
+工程内已包含音乐和音效。[tools/audio](tools/audio) 下的 Python 脚本供重新制作与检查音频时使用，运行游戏无需安装 Python。
+
+### 验证与导出
+
+以下命令从仓库根目录执行，假设 Godot 命令名为 `godot`。前两行导入资源并运行 [8 组自动测试](game/tests/run.gd)，成功时会显示 `Tests completed. Failures: 0`。
+
+```sh
+godot --headless --path game --import
+godot --headless --path game --script res://tests/run.gd --quit-after 4000
+```
+
+安装与编辑器版本匹配的导出模板，在仓库根目录创建 `build` 文件夹，再运行以下命令。导出的 `build/SoulSong.exe` 已内嵌游戏资源。
+
+```sh
+godot --headless --path game --export-release "Windows Desktop"
+```

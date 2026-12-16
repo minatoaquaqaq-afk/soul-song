@@ -1,0 +1,7 @@
+/build/
+/release/
+/steam/
+**/.godot/
+**/export_credentials.cfg
+__pycache__/
+*.pyc
